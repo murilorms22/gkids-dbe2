@@ -139,13 +139,19 @@ Além dos registros gerados via Faker (**+4 turmas**, **+10 responsáveis** e **
 
 ---
 
+## Testando com o Postman
 ## Testando com o Postman (Atividade 6)
 
+A coleção oficial está em:
 A coleção oficial completa de testes está localizada em:
 ```text
 tests/Postman/GerenciaKids.postman_collection.json
 ```
 
+1. Abra o **Postman** e clique em **Import**.
+2. Selecione o arquivo `tests/Postman/GerenciaKids.postman_collection.json`.
+3. A coleção já vem configurada com as variáveis `{{baseUrl}}` (`http://localhost:3000`), `{{token}}` e variáveis auxiliares de IDs criados (`{{createdUserId}}`, `{{createdTurmaId}}`, `{{createdResponsavelId}}`, `{{createdAlunoId}}`).
+4. Execute a pasta **1. Auth (Login Admin)** (ou rode a coleção inteira em sequência no **Collection Runner**): o script de teste captura automaticamente o `access_token` de `res.data.access_token` e executa todos os cenários de CRUD, Eager Loading, Lazy Loading (Fluent API), filtros parametrizados, erros relacionais (`400` / `409`), bloqueio RBAC (`403`) e Logout.
 ### Como importar no Postman:
 1. Abra o **Postman** e clique em **Import** (ou pressione `Ctrl + O`).
 2. Selecione ou arraste o arquivo `tests/Postman/GerenciaKids.postman_collection.json`.
