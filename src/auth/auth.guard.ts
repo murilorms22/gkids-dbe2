@@ -4,7 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private jwtService: JwtService, private prisma: PrismaService) {}
+  constructor(private jwtService: JwtService, private prisma: PrismaService) { }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
@@ -15,7 +15,7 @@ export class AuthGuard implements CanActivate {
     }
 
     const token = authHeader.split(' ')[1]; // trata a response do token
-    
+
     try {
       // verifica se o token eh valido
       const payload = await this.jwtService.verifyAsync(token, {
@@ -31,11 +31,11 @@ export class AuthGuard implements CanActivate {
       // guarda as informaçoes do usuario na req para usar depois
       request['user'] = payload;
       request['token'] = token;
-      
+
     } catch {
       throw new UnauthorizedException('Token inválido ou expirado');
     }
-    
+
     return true;
   }
 }
